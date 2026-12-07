@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#141815">
+<meta name="description" content="An independent interactive 3D visit to Old Trafford, from the whole stadium to pitch level.">
+<title>Old Trafford Explorer</title>
+<link rel="icon" type="image/png" href="./favicon.png">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="masthead">
+  <a class="brand" href="./" aria-label="Old Trafford Explorer home"><span class="mark" aria-hidden="true">OT</span><span>OLD TRAFFORD<small>STADIUM EXPLORER</small></span></a>
+  <nav aria-label="Model information"><button class="subtle" id="photo-button" type="button">Real stadium</button> <button class="subtle" id="credits" type="button">About</button></nav>
+</header>
+<main>
+  <section class="experience" aria-label="Old Trafford 3D stadium experience">
+    <div class="viewport" id="viewport">
+      <div class="stage" id="stage"><img class="stadium-poster" src="./model/aerial.jpg" alt="" fetchpriority="high"></div>
+      <div class="veil"></div>
+      <div class="intro">
+        <p class="kicker"><span></span> THE THEATRE OF DREAMS</p>
+        <h1>Old<br> Trafford</h1>
+        <p class="location">Manchester, England</p>
+      </div>
+      <div class="lighting" aria-label="Lighting">
+        <button id="day" aria-pressed="true">Day</button>
+        <button id="night" aria-pressed="false">Floodlights</button>
+      </div>
+      <div class="tools" aria-label="Camera controls">
+        <button id="zoom-in" title="Zoom in" aria-label="Zoom in">+</button>
+        <button id="zoom-out" title="Zoom out" aria-label="Zoom out">−</button>
+        <button id="reset" title="Reset camera" aria-label="Reset camera">↺</button>
+        <button id="fullscreen" title="Fullscreen" aria-label="Fullscreen">⛶</button>
+      </div>
+      <div class="status" id="status" role="status">Loading the Blender stadium…</div>
+      <div class="view-info"><span id="current-label">AERIAL VIEW</span><span id="hint">Drag to orbit · Scroll or pinch to zoom</span></div>
+    </div>
+    <div class="dock">
+      <div class="dock-title"><strong>Choose a viewpoint</strong><span>Live 3D</span></div>
+      <div class="views" aria-label="Viewpoints">
+        <button data-view="aerial" aria-pressed="true"><span>◈</span>Aerial</button>
+        <button data-view="west" aria-pressed="false"><span>W</span>Stretford End</button>
+        <button data-view="north" aria-pressed="false"><span>N</span>Sir Alex Ferguson</button>
+        <button data-view="east" aria-pressed="false"><span>E</span>East Stand</button>
+        <button data-view="south" aria-pressed="false"><span>S</span>Sir Bobby Charlton</button>
+        <button data-view="pitch" aria-pressed="false"><span>◎</span>Pitchside</button>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><span>Independent fan project</span><span>Blender reconstruction · Approximate seat layout</span></footer>
+<dialog id="about">
+  <form method="dialog"><button class="close" aria-label="Close about the model">×</button></form>
+  <p class="kicker"><span></span> OLD TRAFFORD</p>
+  <h2>About the model</h2>
+  <p>This is the Blender reconstruction of Old Trafford, with 66,230 individual seat positions. The roof and footprint draw on aerial LiDAR. The seating rows and viewpoints are approximate.</p>
+  <ul>
+    <li><a href="https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178" target="_blank" rel="noopener">Environment Agency LiDAR</a></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Manchester_United_Old_Trafford.jpg" target="_blank" rel="noopener">Aerial reference by Arne Müseler</a></li>
+    <li><a href="https://assets.manutd.com/AssetPicker/images/0/0/23/137/1542643/Executive_Club_Brochure_%28Jan_2026%291769179150477.pdf#page=8" target="_blank" rel="noopener">Manchester United stand plan</a></li>
+    <li><a href="https://sketchfab.com/3d-models/old-trafford-stadium-manchester-united-fc-9629ed1d442b44acbace47f599eef612" target="_blank" rel="noopener">Explore Ihnder’s separate photogrammetry model</a></li>
+  </ul>
+</dialog>
+<dialog id="photo">
+  <form method="dialog"><button class="close" aria-label="Close the real stadium view">×</button></form>
+  <h2>The real Old Trafford</h2>
+  <figure>
+    <img src="./old-trafford-aerial.jpg" width="1280" height="959" loading="lazy" alt="Aerial photograph of Old Trafford showing its roof, stadium bowl and surrounding streets">
+    <figcaption><a href="https://commons.wikimedia.org/wiki/File:Manchester_United_Old_Trafford.jpg" target="_blank" rel="noopener">Photo</a> by Arne Müseler / <a href="https://www.arne-mueseler.com" target="_blank" rel="noopener">arne-mueseler.com</a> / <a href="https://creativecommons.org/licenses/by-sa/3.0/de/deed.en" target="_blank" rel="noopener">CC BY-SA 3.0</a> · Resized for the web</figcaption>
+  </figure>
+  <ul class="reference-links">
+    <li><a href="https://www.360cities.net/image/old-trafford-manchester-united-pitch-england" target="_blank" rel="noopener">Look around from the real centre spot (2008 photograph)</a></li>
+    <li><a href="https://3dwarehouse.sketchup.com/embed/u582dd9b0-b6bc-4630-b95a-8063172b709f" target="_blank" rel="noopener">See Graham C.’s detailed 2017 SketchUp model</a></li>
+    <li><a href="https://sketchfab.com/3d-models/old-trafford-stadium-manchester-united-fc-9629ed1d442b44acbace47f599eef612" target="_blank" rel="noopener">Open Ihnder’s 3D aerial scan on Sketchfab</a></li>
+  </ul>
+</dialog>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+<script type="module" src="./viewer.js"></script>
+</body>
+</html>
