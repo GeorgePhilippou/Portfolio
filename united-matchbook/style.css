@@ -43,5 +43,5 @@ h1 em{color:#ff796d}
 }
 @media(prefers-reduced-motion:reduce){.card{transition:none}}
 
-.demo-notice{background:#fff8e8;border:1px solid #e1ccb0;color:#54221d;border-radius:12px;padding:.75rem 1rem;margin:1.25rem 0 0;display:flex;gap:.75rem;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:.87rem}
-.demo-notice p{margin:0}
+main.wrap > .stats{margin-top:1rem}
+.local-storage-note{margin:0 0 .9rem;color:var(--muted);font-size:.9rem;line-height:1.4}

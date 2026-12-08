@@ -3,7 +3,6 @@
 <body>
 <header class="hero"><div class="hero-photo" aria-hidden="true"><img src="./old-trafford.webp" alt="" width="1720" height="969" fetchpriority="high"><div class="photo-shade"></div></div><div class="wrap hero-inner"><div class="identity"><img src="./icon.svg" width="42" height="42" alt=""><div class="brand">United <b>Matchbook</b><small>THE SUPPORTER’S RECORD</small></div><span class="m16">M16 · MANCHESTER</span></div><div class="hero-copy"><p class="eyebrow">OLD TRAFFORD <span>·</span> EST. 1910</p><h1>To Old Trafford<br><em>to see United</em></h1><p>Every scoreline, seat and photo worth keeping.</p></div><div class="photo-caption" aria-hidden="true">VIEW FROM THE STRETFORD END <span>DEC ’23</span></div><div class="scarf" aria-hidden="true"></div></div></header>
 <main class="wrap">
-<div class="demo-notice"><p><strong>Public match record.</strong> Any changes or photos you add stay in this browser.</p></div>
 <section id="stats" class="stats" aria-label="Attendance statistics"></section>
 <section aria-labelledby="timeline-title">
  <div class="section-header"><div><p class="eyebrow accent">THE RECORD</p><h2 id="timeline-title">Matchdays</h2></div><button type="button" id="add" class="primary" disabled><span aria-hidden="true">＋</span> Log a match</button></div>
@@ -15,7 +14,8 @@
 </main>
 <dialog id="detail" aria-labelledby="detail-heading"><div class="modal-top"><span class="eyebrow accent">MATCHDAY</span><button class="plain close" type="button" data-close="detail" aria-label="Close match">✕</button></div><div id="detail-body"></div></dialog>
 <dialog id="editor" aria-labelledby="editor-title"><div class="modal-top"><h2 id="editor-title">Log a match</h2><button class="plain close" type="button" data-close="editor" aria-label="Close editor">✕</button></div>
-<form id="form">
+<form id="form" aria-describedby="local-storage-note">
+<p id="local-storage-note" class="local-storage-note">Matches and photos you add stay in this browser.</p>
 <div class="grid"><label>Date <input name="date" type="date" required></label><label>Opponent <input name="opponent" maxlength="100" required placeholder="e.g. Coventry City"></label><label>Ground <input name="venue" maxlength="100" required placeholder="e.g. Old Trafford"></label><label>Home or away <select name="side"><option value="">Not set</option><option>Home</option><option>Away</option><option>Neutral</option></select></label><label class="wide">Competition <input name="competition" maxlength="80" placeholder="e.g. Premier League"></label></div>
 <fieldset><legend>Match score <span>(before penalties)</span></legend><div class="grid"><label>United <input name="gf" type="number" min="0" max="99" inputmode="numeric"></label><label>Opponent <input name="ga" type="number" min="0" max="99" inputmode="numeric"></label></div></fieldset>
 <fieldset><legend>Penalty shootout <span>(if played)</span></legend><div class="grid"><label>United penalties <input name="pf" type="number" min="0" max="99" inputmode="numeric"></label><label>Opponent penalties <input name="pa" type="number" min="0" max="99" inputmode="numeric"></label></div></fieldset>
