@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Coin collection</title>
+<meta name="description" content="An illustrated catalogue of twelve old coins, Roman, Byzantine, Lusignan Cypriot and British Cypriot, with large cut-out photos of both sides labelled 1A, 1B and so on. Each entry gives the ruler, mint, date, inscriptions, reference numbers and how certain the identification is. Museum photos of matching coins sit beside most entries for comparison. Tap a coin to enlarge it. Also known as a numismatic catalogue or coin collection record.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1013);--ink:light-dark(#24151a,#f3eaec);--mute:light-dark(#6a555c,#bda8ae);--tray:light-dark(#efedf0,#2a1a1f);--line:light-dark(#d9d2d6,#46303a);--por:light-dark(#5a1a2e,#451322);--acc:light-dark(#0f6e68,#6fd0c5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Alegreya Sans","Gill Sans",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Marcellus,"Optima",serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0;max-width:66ch}a{color:var(--acc)}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+header{background:var(--por);color:#fff}
+header h1{font-size:clamp(36px,6vw,52px)}header p{margin-top:12px;font-size:18px;color:#f2dfe4}
+#tray{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(8px,1.4vw,20px);margin-top:clamp(20px,3vw,36px)}
+#tray a{color:#fff;text-decoration:none;text-align:center;font-size:15px;font-weight:700;border-radius:8px}
+#tray img{filter:drop-shadow(0 5px 7px #0009)}
+img{display:block;width:100%;height:auto;aspect-ratio:1}
+h2{font-size:clamp(28px,4vw,38px)}
+#cat h2{margin-bottom:20px}
+#time{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:14px}
+#time a{color:inherit;text-decoration:none;display:block;text-align:center;line-height:1.25;font-size:15px}
+#time b{display:block;font:400 20px/1.2 Marcellus,serif;margin:8px 0 2px;color:var(--acc)}
+.sub{color:var(--mute);margin-top:8px}
+article{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,3.5vw,52px);align-items:center;padding-block:clamp(28px,4vw,52px);border-top:1px solid var(--line)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:var(--tray);border-radius:12px;padding:clamp(12px,2vw,26px)}
+.pair button{all:unset;cursor:zoom-in;border-radius:10px;text-align:center;font-size:15px;color:var(--mute)}
+.pair b{color:var(--ink);font-size:18px;margin-right:4px}
+.pair img{filter:drop-shadow(0 6px 8px #0006);margin-bottom:10px}
+:focus-visible{outline:3px solid var(--acc)!important;outline-offset:3px}
+h3{font-size:clamp(24px,3vw,32px)}
+.when{font-size:18px;color:var(--mute);margin:6px 0 12px}
+dl{margin:16px 0 0;display:grid;grid-template-columns:8.2em minmax(0,1fr);gap:5px 12px;font-size:16px}
+dt{color:var(--mute)}dd{margin:0}
+.leg{font-family:Marcellus,serif;letter-spacing:.03em}
+.sure{font-weight:700;color:var(--acc)}.sure.no{color:var(--ink)}
+.cmp{margin:14px 0 0;display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:18px;align-items:center;font-size:16px}
+.cmp .im{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cmp h4{margin:0 0 2px;font:400 19px/1.2 Marcellus,serif}.cmp small{display:block;font-size:14px;color:var(--mute);margin-top:4px}
+dialog{border:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;background:#1b0d12f5;color:#fff}
+dialog>div{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:max(14px,env(safe-area-inset-top)) 16px 18px;gap:10px;justify-items:center}
+dialog img{width:auto;height:100%;max-width:100%;object-fit:contain}
+dialog button{font:700 16px "Alegreya Sans",sans-serif;min-height:44px;padding:0 20px;border-radius:22px;border:1px solid #fff8;background:none;color:#fff;cursor:pointer}
+dialog nav{display:flex;gap:10px}#x{justify-self:end}
+.notes{background:var(--por);color:#fff}.notes .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:28px}
+.notes h2{font-size:24px;margin-bottom:8px}.notes p{color:#f2dfe4}
+@media(max-width:860px){article{grid-template-columns:1fr}#time{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:560px){#tray{grid-template-columns:repeat(4,minmax(0,1fr))}#time{grid-template-columns:repeat(3,minmax(0,1fr))}dl{grid-template-columns:7em minmax(0,1fr)}}
+@media print{
+ @page{size:A4;margin:0}
+ :root{color-scheme:light!important}
+ body{font-size:10.5pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .band{padding:14mm 15mm}
+ header{height:297mm;overflow:hidden;break-after:page}header h1{font-size:34pt;margin-top:8mm}header p{font-size:13pt}
+ #tray{grid-template-columns:repeat(4,29mm);justify-content:space-between;gap:3.5mm 0;margin-top:9mm}#tray a{font-size:11pt}#tray img,.pair img{filter:none}
+ #tl{break-after:page}#time{grid-template-columns:repeat(3,1fr);gap:9mm 10mm;margin-top:9mm}#time img{width:82%;margin:auto}#time b{font-size:15pt}#time a{font-size:10.5pt}
+ #cat{padding-block:0}#cat h2{display:none}
+ article{height:148mm;overflow:hidden;padding:8mm 0 3mm;grid-template-columns:1fr;gap:4mm;align-content:start;break-inside:avoid;border:0}
+ article:nth-of-type(even){border-top:.3mm solid var(--line)}article:nth-of-type(even){break-after:page}
+ .pair{padding:3mm 34mm;gap:14mm}.pair img{margin-bottom:2mm}.pair button{font-size:10pt}
+ h3{font-size:17pt}.when{font-size:11pt;margin:1mm 0 1.5mm}dl{font-size:9.5pt;margin-top:2mm;gap:.6mm 4mm;grid-template-columns:27mm 1fr}
+ article p{max-width:none;font-size:10pt;line-height:1.35}
+ .notes{height:297mm}.notes .in{grid-template-columns:1fr;gap:9mm}
+ .cmp{margin:0;display:block;font-size:9pt;line-height:1.3}.cmp .im{gap:4mm;padding:3mm 3mm 0}.cmp h4{font-size:11pt;margin-top:1.5mm}.cmp small{font-size:8pt;margin:.5mm 0 0}
+ .left{display:grid;grid-template-columns:1.15fr 1fr;gap:6mm;align-items:start}.left.one{grid-template-columns:1fr}
+ .left:not(.one) .pair{padding:4mm;gap:5mm}
+ dialog{display:none}
+}
+</style></head><body>
+<header class="band"><div class="in"><h1>Coin collection</h1>
+<p>Twelve coins, both sides. The nine that can be identified run from Diocletian’s Rome to British Cyprus, about 1,600 years.</p>
+<div id="tray"></div></div></header>
+<section class="band" id="tl"><div class="in"><h2>In order of age</h2><p class="sub">The gaps between coins are not to scale. Coins 6, 7 and 9 are too worn to place.</p><ol id="time"></ol></div></section>
+<main class="band" id="cat"><div class="in"><h2>The coins</h2><div id="list"></div></div></main>
+<section class="band notes"><div class="in">
+<div><h2>How sure each one is</h2><p>“Firm” means the inscription or design can be read and matches a published type. “Likely” means most of the evidence fits. “Tentative” rests on a few letters or outlines. All were made from photographs, not with the coins in hand.</p></div>
+<div><h2>About the photographs</h2><p>Taken in 2025. Each coin was cut out of its background, then brightened and colour-balanced, so colours are approximate. Nothing was redrawn. Coins are shown at the same width, not at their relative sizes.</p></div>
+<div><h2>What would settle the rest</h2><p>A diameter and weight for every coin, plus new photographs of 2, 5, 6, 7 and 9 with a single light held low to one side, so that worn relief casts a shadow.</p></div>
+<div><h2>The comparison coins</h2><p>Better-preserved coins of the same or a similar type, from the American Numismatic Society, the University of Freiburg and Wikimedia Commons. All those photos are public domain; the white backgrounds were removed. Each caption says how close the match is.</p></div>
+<div><h2>References</h2><p>RIC is Roman Imperial Coinage, checked in the online OCRE database. Malloy covers the Crusader states, Sear covers Byzantine coins and KM covers modern world coins; those three were checked through online listings, not the printed books.</p></div>
+</div></section>
+<dialog id="big" aria-label="Enlarged coin"><div><button id="x">Close</button><img id="bi" alt=""><nav><button id="pv">Previous</button><button id="nx">Next</button></nav></div></dialog>
+<script>{
+const O='https://numismatics.org/ocre/id/';
+const C=[
+{n:1,t:'Constantine I, camp gate',y:'AD 327–329',s:'Constantine I',m:'Antioch',k:'Bronze',d:'The emperor wears a diadem. The reverse shows a fortified gate with two turrets and a star, one of the best-known designs of his reign. Its inscription praises the foresight of the emperors.',a:'CONSTANTINVS AVG',b:'PROVIDENTIAE AVGG; SMANT below, for Antioch; a workshop letter left of the gate',r:`<a href="${O}ric.7.anch.78">RIC VII Antioch 78</a> or <a href="${O}ric.7.anch.81">81</a>`,c:'Firm',w:'ruler, design and mint. RIC 78 is the closer of the two, since a museum example filed under it also has a letter left of the gate.'},
+{n:2,t:'Diocletian, radiate',y:'About AD 284–295',s:'Diocletian',m:'Not readable',k:'Bronze radiate',d:'A worn portrait that appears to wear the spiked crown of a radiate. The reverse may show Jupiter handing the emperor a figure of Victory, a common design in the eastern mints.',a:'…DIOCLETIANVS…, partly legible',b:'Not readable',r:'None assigned yet',c:'Tentative',w:'the name rests on a few letters.'},
+{n:3,t:'James I of Cyprus, denier',y:'1382–1398',s:'James I of Cyprus',m:'Cyprus',k:'Billon (low-grade silver) denier',d:'A coin of the Lusignan kings of Cyprus. A rampant lion fills one side. The other has a broad cross with a second, tiny cross in its upper-left quarter, the detail that points to James I.',a:'Letters visible, not securely read',b:'Letters visible, not securely read',r:'<a href="https://en.numista.com/105295">Malloy 113</a>',c:'Likely',w:'the design matches; the king’s name has not been read.'},
+{n:4,t:'Constantine II as Caesar',y:'AD 330–335',s:'Constantine II',m:'Constantinople',k:'Bronze',d:'Son of Constantine I, shown laureate and in armour. Two soldiers stand either side of two military standards, under an inscription celebrating the glory of the army.',a:'CONSTANTINVS…',b:'GLORIA EXERCITVS; CONS below, for Constantinople',r:`<a href="${O}ric.7.cnp.60">RIC VII Constantinople 60</a> or <a href="${O}ric.7.cnp.74">74</a>`,c:'Firm',w:'design and mint. The laurel wreath and armour favour the son over the father.'},
+{n:5,t:'Constans II, follis',y:'Probably AD 641–668',s:'Constans II',m:'Probably Constantinople',k:'Bronze follis (40 nummi)',d:'Crudely struck on an irregular piece of metal. The large M is the Greek numeral 40, the coin’s value. The other side seems to show the emperor standing. A rounded, sunken area beside the M may be a countermark, a small stamp added later to approve the coin for reuse.',a:'Not readable',b:'M; marks to the right may be the end of NЄOC, or part of a countermark',r:'Similar to <a href="https://mail.wildwinds.com/coins/byz/constans_II/sb1005.txt">Sear 1005</a>',c:'Tentative',w:'the value is firm; the emperor depends on the unclear marks beside the M.'},
+{n:6,t:'Unidentified bronze',y:'Date unknown',d:'Heavily worn. One side has a standing figure, left of centre. The other has traces that may be a head.',m:'Not readable',k:'Bronze',a:'Not readable',b:'Not readable',r:'None',c:'Not identified',w:'sides A and B are a guess.'},
+{n:7,t:'Unidentified bronze',y:'Date unknown',d:'A single figure stands above a ground line. The other side has the faint outline of what may be a head. Possibly Roman.',m:'Not readable',k:'Bronze',a:'Not readable',b:'Not readable',r:'None',c:'Not identified',w:'sides A and B are a guess.'},
+{n:8,t:'Constantinopolis, vows issue',y:'AD 347–348',s:'Constantinopolis',m:'Probably Heraclea or Cyzicus',k:'Bronze',d:'The goddess of Constantinople in a crested helmet, with a sceptre behind her shoulder. Struck under Constantius II and Constans. The wreath holds a vow: twenty years of rule completed, thirty hoped for.',a:'Too fragmentary to read',b:'VOT XX MVLT XXX, in a wreath',r:`RIC VIII <a href="${O}ric.8.her.57">Heraclea 57</a> or 50, or <a href="${O}ric.8.cyz.53">Cyzicus 53</a>`,c:'Firm',w:'type and date. The sceptre points to Constantinopolis and not Roma; the mint is still open.'},
+{n:9,t:'Unidentified bronze',y:'Date unknown',d:'Corroded, with a broken edge. There may be a bust facing right on one side and one or more figures on the other. Possibly late Roman.',m:'Not readable',k:'Bronze',a:'Not readable',b:'Not readable',r:'None',c:'Not identified',w:'sides A and B are a guess.'},
+{n:10,t:'Justinian I, five nummi',y:'Probably AD 527–565',s:'Justinian I',m:'Carthage or Constantinople',k:'Bronze pentanummium (5 nummi)',d:'Small change of the Byzantine Empire. The large Є is the Greek numeral 5, with what looks like a cross beside it. The worn portrait faces right.',a:'Not readable',b:'Є, with a cross to the right',r:'Perhaps <a href="https://en.numista.com/55142">Sear 274</a> (Carthage)',c:'Likely',w:'the value is firm; the emperor is inferred from the design.'},
+{n:11,t:'Constantine I, Sarmatian victory',y:'Probably AD 324–325',s:'Constantine I',m:'Probably Sirmium',k:'Bronze',d:'Victory strides right with a trophy, pushing down a seated captive. It marks Constantine’s defeat of the Sarmatians beyond the Danube.',a:'CONSTANTINVS AVG',b:'SARMATIA DEVICTA (“Sarmatia conquered”)',r:`Probably <a href="${O}ric.7.sir.48">RIC VII Sirmium 48</a>`,c:'Firm',w:'ruler and design. The mint is judged from the style of Victory’s dress; its letters are not clear enough to read.'},
+{n:12,t:'Cyprus, one piastre',y:'1886',s:'Queen Victoria',m:'London',k:'Bronze',d:'From the coinage Britain introduced to Cyprus in 1879. The central numeral 1 has worn away inside its beaded circle.',a:'VICTORIA QUEEN 1886',b:'CYPRUS ONE PIASTRE',r:'<a href="https://coinscatalog.net/cyprus/coin-piastre-thick-1-km-3-2-piastre-coinage">KM 3.2</a>',c:'Firm',w:'the date and both inscriptions can be read.'}];
+const A='http://numismatics.org/collection/',N='American Numismatic Society ';
+// comparison photos: how close, what to look for, source link, credit
+const Q={
+1:['Same type and mint','The star, the two turrets and SMANT below all match, and this one also has a letter left of the gate.',A+'1944.100.9012',N+'1944.100.9012'],
+2:['One possible match','Diocletian in the same spiked crown. Two figures hold a small Victory between them, but on yours they are too faint to confirm.',A+'1974.203.41',N+'1974.203.41'],
+4:['Same type and mint','Two soldiers, two standards and the mint name below. The young, laureate portrait matches too.',A+'1944.100.9201',N+'1944.100.9201'],
+5:['Similar coin','The same rough shape, large M and standing emperor. Letters run down the right of this M, where yours has the unclear marks.',A+'1984.61.2489',N+'1984.61.2489'],
+8:['Same type, one possible mint','Look for the sceptre behind the shoulder and the four lines in the wreath. This one was struck at Heraclea.','https://ikmk.uni-freiburg.de/object?id=ID8291','University of Freiburg ID8291, photo by Johannes Eberhardt'],
+10:['Same value, different mint','The large Є is the same. The cross sits inside the letter here and beside it on yours. This one was struck at Antioch.',A+'1984.61.769',N+'1984.61.769'],
+11:['Same type, probable mint','Victory leans forward in a long, flowing skirt, as on yours. At Trier she wears a short one. This one was struck at Sirmium.',A+'1944.100.7955',N+'1944.100.7955'],
+12:['Same series, half the value','A half piastre of 1890. The portrait and layout are the same, and it shows where your worn numeral 1 would be.','https://commons.wikimedia.org/wiki/File:%C2%BD_Piastre_-_British_Cyprus_(1890)_Bielik-coins_01.jpg','Wikimedia Commons, Bielik-coins']};
+const W={3:'No freely reusable photo of this denier was found. <a href="https://en.numista.com/105295">See examples on Numista</a>.',6:'Too little shows to choose one.',7:'Too little shows to choose one.',9:'Too little shows to choose one.'};
+const cmp=c=>{const q=Q[c.n];return q?`<div class="cmp"><div class="im">${['a','b'].map(s=>`<img src="ref/${c.n+s}.webp" width="480" height="480" alt="Comparison coin for ${c.n}, ${s=='a'?'obverse':'reverse'}">`).join('')}</div><div><h4>Comparison: ${q[0][0].toLowerCase()+q[0].slice(1)}</h4><p>${q[1]}</p><small><a href="${q[2]}">${q[3]}</a></small></div></div>`:''};
+const $=i=>document.getElementById(i),im=(f,a)=>`<img src="coins/${f}.webp" width="900" height="900" alt="${a}">`;
+const F=C.flatMap(c=>[[c.n+'a',c.n+'A',`Coin ${c.n}, side A: ${c.t}`],[c.n+'b',c.n+'B',`Coin ${c.n}, side B: ${c.t}`]]);
+$('tray').innerHTML=F.map(([f,l,a])=>`<a href="#coin-${parseInt(f)}">${im(f,a)}${l}</a>`).join('');
+$('time').innerHTML=[2,11,1,4,8,10,5,3,12].map(n=>C[n-1]).map(c=>`<li><a href="#coin-${c.n}">${im(c.n+'a','')}<b>${c.y.replace(/About |Probably /,'')}</b>${c.s}<br>Coin ${c.n}</a></li>`).join('');
+$('list').innerHTML=C.map(c=>{const u=c.c[0]=='N';return `<article id="coin-${c.n}"><div class="left${Q[c.n]?'':' one'}"><div class="pair">${['a','b'].map(s=>`<button data-f="${c.n+s}" aria-label="Enlarge coin ${c.n}, side ${s.toUpperCase()}">${im(c.n+s,'')}<b>${c.n+s.toUpperCase()}</b> ${u?'Side '+s.toUpperCase():s=='a'?'Obverse':'Reverse'}</button>`).join('')}</div>${cmp(c)}</div>
+<div><h3>${c.n}. ${c.t}</h3><p class="when">${c.y}</p><p>${c.d}</p><dl><dt>Identification</dt><dd><span class="sure ${u?'no':''}">${c.c}</span>: ${c.w}</dd><dt>Type</dt><dd>${c.k}</dd><dt>Mint</dt><dd>${c.m}</dd>${u?'':`<dt>Obverse reads</dt><dd class="leg">${c.a}</dd><dt>Reverse reads</dt><dd class="leg">${c.b}</dd><dt>Reference</dt><dd>${c.r}</dd>`}${W[c.n]?`<dt>Comparison</dt><dd>${W[c.n]}</dd>`:''}<dt>Size and weight</dt><dd>Not measured yet</dd></dl></div></article>`}).join('');
+let i=0;const D=$('big'),show=k=>{i=(k+F.length)%F.length;$('bi').src=`coins/${F[i][0]}.webp`;$('bi').alt=F[i][2]};
+$('list').addEventListener('click',e=>{const b=e.target.closest('button');if(b){show(F.findIndex(f=>f[0]==b.dataset.f));D.showModal()}});
+$('x').onclick=()=>D.close();$('pv').onclick=()=>show(i-1);$('nx').onclick=()=>show(i+1);
+D.addEventListener('keydown',e=>{if(e.key=='ArrowLeft')show(i-1);if(e.key=='ArrowRight')show(i+1)});
+if(location.hash)document.querySelector(location.hash.replace(/[^#\w-]/g,''))?.scrollIntoView();
+}</script><script src="../app-update.js" defer></script></body></html>
