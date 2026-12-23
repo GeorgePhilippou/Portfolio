@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Coin collection</title>
-<meta name="description" content="An illustrated catalogue of twelve old coins, Roman, Byzantine, Lusignan Cypriot and British Cypriot, with large cut-out photos of both sides labelled 1A, 1B and so on. Each entry gives the ruler, mint, date, inscriptions, reference numbers and how certain the identification is. Museum photos of matching coins sit beside most entries for comparison. Tap a coin to enlarge it. Also known as a numismatic catalogue or coin collection record.">
+<meta name="description" content="An illustrated catalogue of twelve old coins, Roman, Byzantine, Lusignan Cypriot and British Cypriot, with large cut-out photos of both sides labelled 1A, 1B and so on. Each entry gives the ruler, mint, date, inscriptions, reference numbers and how certain the identification is. Museum photos of matching coins sit beside every entry for comparison. Tap any photo to enlarge it, or view a coin and its match side by side and zoom both together. Also known as a numismatic catalogue or coin collection record.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Alegreya+Sans:wght@400;500;700&display=swap">
 <style>
@@ -38,16 +38,24 @@ dt{color:var(--mute)}dd{margin:0}
 .leg{font-family:Marcellus,serif;letter-spacing:.03em}
 .sure{font-weight:700;color:var(--acc)}.sure.no{color:var(--ink)}
 .cmp{margin:14px 0 0;display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:18px;align-items:center;font-size:16px}
-.cmp .im{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cmp h4{margin:0 0 2px;font:400 19px/1.2 Marcellus,serif}.cmp small{display:block;font-size:14px;color:var(--mute);margin-top:4px}
+.cmp .im{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cmp .im button{all:unset;cursor:zoom-in;border-radius:8px}.cmp .sbs{font:700 16px "Alegreya Sans",sans-serif;min-height:44px;padding:0 16px;margin-top:10px;border-radius:22px;border:1px solid var(--acc);background:none;color:var(--acc);cursor:pointer}.cmp .low{font-weight:700}.cmp h4{margin:0 0 2px;font:400 19px/1.2 Marcellus,serif}.cmp small{display:block;font-size:14px;color:var(--mute);margin-top:4px}
 dialog{border:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;background:#1b0d12f5;color:#fff}
-dialog>div{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:max(14px,env(safe-area-inset-top)) 16px 18px;gap:10px;justify-items:center}
-dialog img{width:auto;height:100%;max-width:100%;object-fit:contain}
-dialog button{font:700 16px "Alegreya Sans",sans-serif;min-height:44px;padding:0 20px;border-radius:22px;border:1px solid #fff8;background:none;color:#fff;cursor:pointer}
-dialog nav{display:flex;gap:10px}#x{justify-self:end}
+dialog>div{height:100%;max-width:1500px;margin:auto;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;padding:max(12px,env(safe-area-inset-top)) 16px max(14px,env(safe-area-inset-bottom));gap:10px}
+dialog button{font:700 16px "Alegreya Sans",sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #fff8;background:none;color:#fff;cursor:pointer}
+dialog button[aria-pressed=true]{background:#fff;color:#24151a}dialog button:disabled{opacity:.4;cursor:default}
+.vt{display:flex;justify-content:space-between;align-items:center;gap:12px}.vt h2{font-size:clamp(20px,3vw,28px)}
+#vs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px}
+#vs figure{margin:0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:6px;min-height:0}#vs figure[hidden]{display:none}
+#vs div{overflow:hidden;border-radius:12px;background:#dedadd;touch-action:none;cursor:zoom-in;position:relative;min-height:0}#vs.z div{cursor:grab}
+#vs img{position:absolute;inset:0;width:100%;height:100%;max-width:none;aspect-ratio:auto;object-fit:contain;padding:10px;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;pointer-events:none}
+#vs figcaption{text-align:center;font-size:16px}
+#vn{font-size:16px;color:#f2dfe4;max-width:80ch;margin:auto;text-align:center}
+dialog nav{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:center}dialog nav span{display:flex;gap:6px}
+@media(max-width:600px) and (orientation:portrait){#vs{grid-auto-flow:row;grid-auto-columns:auto;grid-auto-rows:minmax(0,1fr)}dialog nav{gap:8px 12px}dialog button{padding:0 13px}#vn{font-size:15px;line-height:1.35}}
 .notes{background:var(--por);color:#fff}.notes .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:28px}
 .notes h2{font-size:24px;margin-bottom:8px}.notes p{color:#f2dfe4}
 @media(max-width:860px){article{grid-template-columns:1fr}#time{grid-template-columns:repeat(5,minmax(0,1fr))}}
-@media(max-width:560px){#tray{grid-template-columns:repeat(4,minmax(0,1fr))}#time{grid-template-columns:repeat(3,minmax(0,1fr))}dl{grid-template-columns:7em minmax(0,1fr)}}
+@media(max-width:560px){.cmp{grid-template-columns:1fr;gap:12px}.cmp .im{gap:12px;padding-inline:26px}#tray{grid-template-columns:repeat(4,minmax(0,1fr))}#time{grid-template-columns:repeat(3,minmax(0,1fr))}dl{grid-template-columns:7em minmax(0,1fr)}}
 @media print{
  @page{size:A4;margin:0}
  :root{color-scheme:light!important}
@@ -63,7 +71,7 @@ dialog nav{display:flex;gap:10px}#x{justify-self:end}
  h3{font-size:17pt}.when{font-size:11pt;margin:1mm 0 1.5mm}dl{font-size:9.5pt;margin-top:2mm;gap:.6mm 4mm;grid-template-columns:27mm 1fr}
  article p{max-width:none;font-size:10pt;line-height:1.35}
  .notes{height:297mm}.notes .in{grid-template-columns:1fr;gap:9mm}
- .cmp{margin:0;display:block;font-size:9pt;line-height:1.3}.cmp .im{gap:4mm;padding:3mm 3mm 0}.cmp h4{font-size:11pt;margin-top:1.5mm}.cmp small{font-size:8pt;margin:.5mm 0 0}
+ .cmp .sbs{display:none}.cmp{margin:0;display:block;font-size:9pt;line-height:1.3}.cmp .im{gap:4mm;padding:3mm 3mm 0}.cmp h4{font-size:11pt;margin-top:1.5mm}.cmp small{font-size:8pt;margin:.5mm 0 0}
  .left{display:grid;grid-template-columns:1.15fr 1fr;gap:6mm;align-items:start}.left.one{grid-template-columns:1fr}
  .left:not(.one) .pair{padding:4mm;gap:5mm}
  dialog{display:none}
@@ -78,10 +86,12 @@ dialog nav{display:flex;gap:10px}#x{justify-self:end}
 <div><h2>How sure each one is</h2><p>“Firm” means the inscription or design can be read and matches a published type. “Likely” means most of the evidence fits. “Tentative” rests on a few letters or outlines. All were made from photographs, not with the coins in hand.</p></div>
 <div><h2>About the photographs</h2><p>Taken in 2025. Each coin was cut out of its background, then brightened and colour-balanced, so colours are approximate. Nothing was redrawn. Coins are shown at the same width, not at their relative sizes.</p></div>
 <div><h2>What would settle the rest</h2><p>A diameter and weight for every coin, plus new photographs of 2, 5, 6, 7 and 9 with a single light held low to one side, so that worn relief casts a shadow.</p></div>
-<div><h2>The comparison coins</h2><p>Better-preserved coins of the same or a similar type, from the American Numismatic Society, the University of Freiburg and Wikimedia Commons. All those photos are public domain; the white backgrounds were removed. Each caption says how close the match is.</p></div>
+<div><h2>The comparison coins</h2><p>Better-preserved coins of the same or a similar type, from the American Numismatic Society, the University of Freiburg and Wikimedia Commons. All those photos are public domain; the white backgrounds were removed. Each caption says how close the match is. “Best guess” means a coin chosen because its general outline fits, to show what yours might once have looked like. It is not an identification.</p></div>
 <div><h2>References</h2><p>RIC is Roman Imperial Coinage, checked in the online OCRE database. Malloy covers the Crusader states, Sear covers Byzantine coins and KM covers modern world coins; those three were checked through online listings, not the printed books.</p></div>
 </div></section>
-<dialog id="big" aria-label="Enlarged coin"><div><button id="x">Close</button><img id="bi" alt=""><nav><button id="pv">Previous</button><button id="nx">Next</button></nav></div></dialog>
+<dialog id="big" aria-labelledby="vh"><div><div class="vt"><h2 id="vh"></h2><button id="x">Close</button></div>
+<div id="vs"><figure id="fy"><div><img id="bi" alt=""></div><figcaption>Your coin</figcaption></figure><figure id="fr"><div><img id="ri" alt=""></div><figcaption id="rc"></figcaption></figure></div>
+<p id="vn"></p><nav><span role="group" aria-label="What to show"><button data-v="you">Your coin</button><button data-v="ref">Comparison</button><button data-v="both">Both</button></span><span role="group" aria-label="Side"><button data-s="a">Side A</button><button data-s="b">Side B</button></span><span><button id="zo" aria-label="Zoom out">−</button><button id="zi" aria-label="Zoom in">+</button></span><span><button id="pv">Previous</button><button id="nx">Next</button></span></nav></div></dialog>
 <script>{
 const O='https://numismatics.org/ocre/id/';
 const C=[
@@ -102,23 +112,41 @@ const A='http://numismatics.org/collection/',N='American Numismatic Society ';
 const Q={
 1:['Same type and mint','The star, the two turrets and SMANT below all match, and this one also has a letter left of the gate.',A+'1944.100.9012',N+'1944.100.9012'],
 2:['One possible match','Diocletian in the same spiked crown. Two figures hold a small Victory between them, but on yours they are too faint to confirm.',A+'1974.203.41',N+'1974.203.41'],
+3:['Similar design, later ruler','The nearest free photo found: a lion and a cross on a Cyprus denier, but from about 170 years later, under Venice. Yours has a tiny cross in one quarter, which this lacks. <a href="https://en.numista.com/105295">See the James I coin on Numista</a>.',A+'1911.999.80',N+'1911.999.80',1],
 4:['Same type and mint','Two soldiers, two standards and the mint name below. The young, laureate portrait matches too.',A+'1944.100.9201',N+'1944.100.9201'],
 5:['Similar coin','The same rough shape, large M and standing emperor. Letters run down the right of this M, where yours has the unclear marks.',A+'1984.61.2489',N+'1984.61.2489'],
+6:['Roman radiate, about AD 250–295','The dark bars near one edge of yours could be the spikes of a crown like this one, and the other side has a single standing figure. This is Claudius II, AD 268–270; the emperor on yours cannot be told.',A+'1996.73.14',N+'1996.73.14',2],
+7:['late Roman bronze, about AD 364–378','The weakest guess of the twelve. It rests only on one robed figure standing on a line. This is Valentinian I with Victory, whose wing you can see here but not on yours.',A+'1921.38.2',N+'1921.38.2',2],
 8:['Same type, one possible mint','Look for the sceptre behind the shoulder and the four lines in the wreath. This one was struck at Heraclea.','https://ikmk.uni-freiburg.de/object?id=ID8291','University of Freiburg ID8291, photo by Johannes Eberhardt'],
+9:['late Roman “fallen horseman”, about AD 350–360','The bust faces right on both. The jumble of slanting shapes on your other side could be this scene of a soldier spearing a fallen rider. This is Constantius II, AD 352–355.',A+'1970.165.93',N+'1970.165.93',2],
 10:['Same value, different mint','The large Є is the same. The cross sits inside the letter here and beside it on yours. This one was struck at Antioch.',A+'1984.61.769',N+'1984.61.769'],
 11:['Same type, probable mint','Victory leans forward in a long, flowing skirt, as on yours. At Trier she wears a short one. This one was struck at Sirmium.',A+'1944.100.7955',N+'1944.100.7955'],
 12:['Same series, half the value','A half piastre of 1890. The portrait and layout are the same, and it shows where your worn numeral 1 would be.','https://commons.wikimedia.org/wiki/File:%C2%BD_Piastre_-_British_Cyprus_(1890)_Bielik-coins_01.jpg','Wikimedia Commons, Bielik-coins']};
-const W={3:'No freely reusable photo of this denier was found. <a href="https://en.numista.com/105295">See examples on Numista</a>.',6:'Too little shows to choose one.',7:'Too little shows to choose one.',9:'Too little shows to choose one.'};
-const cmp=c=>{const q=Q[c.n];return q?`<div class="cmp"><div class="im">${['a','b'].map(s=>`<img src="ref/${c.n+s}.webp" width="480" height="480" alt="Comparison coin for ${c.n}, ${s=='a'?'obverse':'reverse'}">`).join('')}</div><div><h4>Comparison: ${q[0][0].toLowerCase()+q[0].slice(1)}</h4><p>${q[1]}</p><small><a href="${q[2]}">${q[3]}</a></small></div></div>`:''};
+const low=s=>/^(Roman|Diocl)/.test(s)?s:s[0].toLowerCase()+s.slice(1),head=q=>q[4]==2?'Best guess: '+low(q[0]):'Comparison: '+low(q[0]);
+const cmp=c=>{const q=Q[c.n];return `<div class="cmp"><div class="im">${['a','b'].map(s=>`<button data-r="${c.n+s}" aria-label="Enlarge comparison for coin ${c.n}, side ${s.toUpperCase()}"><img src="ref/${c.n+s}.webp" width="900" height="900" alt=""></button>`).join('')}</div><div><h4>${head(q)}</h4><p>${q[4]?`<span class="low">${q[4]==2?'Not certain.':'Less certain.'}</span> `:''}${q[1]}</p><small><a href="${q[2]}">${q[3]}</a></small><button class="sbs" data-b="${c.n}a">Compare side by side</button></div></div>`};
 const $=i=>document.getElementById(i),im=(f,a)=>`<img src="coins/${f}.webp" width="900" height="900" alt="${a}">`;
 const F=C.flatMap(c=>[[c.n+'a',c.n+'A',`Coin ${c.n}, side A: ${c.t}`],[c.n+'b',c.n+'B',`Coin ${c.n}, side B: ${c.t}`]]);
 $('tray').innerHTML=F.map(([f,l,a])=>`<a href="#coin-${parseInt(f)}">${im(f,a)}${l}</a>`).join('');
 $('time').innerHTML=[2,11,1,4,8,10,5,3,12].map(n=>C[n-1]).map(c=>`<li><a href="#coin-${c.n}">${im(c.n+'a','')}<b>${c.y.replace(/About |Probably /,'')}</b>${c.s}<br>Coin ${c.n}</a></li>`).join('');
-$('list').innerHTML=C.map(c=>{const u=c.c[0]=='N';return `<article id="coin-${c.n}"><div class="left${Q[c.n]?'':' one'}"><div class="pair">${['a','b'].map(s=>`<button data-f="${c.n+s}" aria-label="Enlarge coin ${c.n}, side ${s.toUpperCase()}">${im(c.n+s,'')}<b>${c.n+s.toUpperCase()}</b> ${u?'Side '+s.toUpperCase():s=='a'?'Obverse':'Reverse'}</button>`).join('')}</div>${cmp(c)}</div>
-<div><h3>${c.n}. ${c.t}</h3><p class="when">${c.y}</p><p>${c.d}</p><dl><dt>Identification</dt><dd><span class="sure ${u?'no':''}">${c.c}</span>: ${c.w}</dd><dt>Type</dt><dd>${c.k}</dd><dt>Mint</dt><dd>${c.m}</dd>${u?'':`<dt>Obverse reads</dt><dd class="leg">${c.a}</dd><dt>Reverse reads</dt><dd class="leg">${c.b}</dd><dt>Reference</dt><dd>${c.r}</dd>`}${W[c.n]?`<dt>Comparison</dt><dd>${W[c.n]}</dd>`:''}<dt>Size and weight</dt><dd>Not measured yet</dd></dl></div></article>`}).join('');
-let i=0;const D=$('big'),show=k=>{i=(k+F.length)%F.length;$('bi').src=`coins/${F[i][0]}.webp`;$('bi').alt=F[i][2]};
-$('list').addEventListener('click',e=>{const b=e.target.closest('button');if(b){show(F.findIndex(f=>f[0]==b.dataset.f));D.showModal()}});
-$('x').onclick=()=>D.close();$('pv').onclick=()=>show(i-1);$('nx').onclick=()=>show(i+1);
-D.addEventListener('keydown',e=>{if(e.key=='ArrowLeft')show(i-1);if(e.key=='ArrowRight')show(i+1)});
+$('list').innerHTML=C.map(c=>{const u=c.c[0]=='N';return `<article id="coin-${c.n}"><div class="left"><div class="pair">${['a','b'].map(s=>`<button data-f="${c.n+s}" aria-label="Enlarge coin ${c.n}, side ${s.toUpperCase()}">${im(c.n+s,'')}<b>${c.n+s.toUpperCase()}</b> ${u?'Side '+s.toUpperCase():s=='a'?'Obverse':'Reverse'}</button>`).join('')}</div>${cmp(c)}</div>
+<div><h3>${c.n}. ${c.t}</h3><p class="when">${c.y}</p><p>${c.d}</p><dl><dt>Identification</dt><dd><span class="sure ${u?'no':''}">${c.c}</span>: ${c.w}</dd><dt>Type</dt><dd>${c.k}</dd><dt>Mint</dt><dd>${c.m}</dd>${u?'':`<dt>Obverse reads</dt><dd class="leg">${c.a}</dd><dt>Reverse reads</dt><dd class="leg">${c.b}</dd><dt>Reference</dt><dd>${c.r}</dd>`}<dt>Size and weight</dt><dd>Not measured yet</dd></dl></div></article>`}).join('');
+const D=$('big'),V=$('vs');let vn=1,vs='a',vv='you',z=1,x=0,y=0;
+const pose=()=>{const m=(z-1)*50;x=Math.max(-m,Math.min(m,x));y=Math.max(-m,Math.min(m,y));for(const k of['bi','ri'])$(k).style.transform=`translate(${x}%,${y}%) scale(${z})`;V.classList.toggle('z',z>1);$('zo').disabled=z<=1;$('zi').disabled=z>=5};
+const zoom=k=>{const o=z;z=Math.max(1,Math.min(5,k));x*=z/o;y*=z/o;pose()};
+const show=()=>{const c=C[vn-1],q=Q[vn],S=vs.toUpperCase();$('vh').textContent=`${vn}${S}. ${c.t}`;
+ $('bi').src=`coins/${vn+vs}.webp`;$('bi').alt=`Your coin ${vn}, side ${S}`;$('ri').src=`ref/${vn+vs}.webp`;$('ri').alt=`Comparison for coin ${vn}, side ${S}`;
+ $('fy').hidden=vv=='ref';$('fr').hidden=vv=='you';$('rc').textContent=q[4]==2?'Best guess, not certain':q[4]?'Comparison, less certain':'Comparison';$('vn').innerHTML=vv=='you'?'':`<b>${head(q)}.</b> ${q[1]}`;
+ D.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==vv));D.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s==vs));z=1;x=y=0;pose()};
+const go=k=>{vn=(vn-1+k+12)%12+1;show()};
+$('list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,f=d.f||d.r||d.b;vn=parseInt(f);vs=f.slice(-1);vv=d.f?'you':d.r?'ref':'both';show();D.showModal()});
+D.addEventListener('click',e=>{const d=e.target.closest('button')?.dataset;if(d?.v){vv=d.v;show()}if(d?.s){vs=d.s;show()}});
+$('x').onclick=()=>D.close();$('pv').onclick=()=>go(-1);$('nx').onclick=()=>go(1);$('zi').onclick=()=>zoom(z*1.6);$('zo').onclick=()=>zoom(z/1.6);
+D.addEventListener('keydown',e=>{if(e.key=='ArrowLeft')go(-1);if(e.key=='ArrowRight')go(1);if(e.key=='+'||e.key=='=')zoom(z*1.6);if(e.key=='-')zoom(z/1.6)});
+// drag, pinch, wheel or tap: both photos move together
+const T=new Map;let moved=0,gap=0;const dist=()=>{const[a,b]=[...T.values()];return Math.hypot(a.x-b.x,a.y-b.y)};
+V.addEventListener('pointerdown',e=>{const f=e.target.closest('#vs div');if(!f)return;f.setPointerCapture(e.pointerId);if(!T.size)moved=0;T.set(e.pointerId,{x:e.clientX,y:e.clientY});if(T.size==2){gap=dist();moved=99}});
+V.addEventListener('pointermove',e=>{const t=T.get(e.pointerId);if(!t)return;const dx=e.clientX-t.x,dy=e.clientY-t.y;t.x=e.clientX;t.y=e.clientY;moved+=Math.abs(dx)+Math.abs(dy);if(T.size==2){const g=dist();zoom(z*g/gap);gap=g}else if(z>1){const f=e.target.closest('div').getBoundingClientRect();x+=dx/f.width*100;y+=dy/f.height*100;pose()}});
+const up=e=>{if(T.delete(e.pointerId)&&!T.size&&moved<8&&e.type=='pointerup')zoom(z>1?1:2.5)};V.addEventListener('pointerup',up);V.addEventListener('pointercancel',up);
+V.addEventListener('wheel',e=>{e.preventDefault();zoom(z*Math.exp(-e.deltaY/300))},{passive:false});
 if(location.hash)document.querySelector(location.hash.replace(/[^#\w-]/g,''))?.scrollIntoView();
 }</script><script src="../app-update.js" defer></script></body></html>
