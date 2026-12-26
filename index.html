@@ -188,9 +188,21 @@ return `<article class="card${p.feature&&!featured?" feature":""}${extra}"><div 
 const wideClass=(list,i)=>{const n=list.filter(p=>!p.feature).length,k=list.slice(0,i).filter(p=>!p.feature).length;if(list[i].feature)return"";let c="";if(n%3===2&&k>=n-2)c+=" wide3";if(n%2===1&&k===n-1)c+=" wide2";return c};
 const sec=([id,name,sub])=>{const list=ITEMS.filter(p=>p.cat===id);return `<section id="${id}"><div class="head"><h2>${name}</h2><span class="n">${list.length} ${list.length===1?"project":"projects"}</span></div><p class="sub">${sub}</p><div class="grid">${list.map((p,i)=>card(p,wideClass(list,i))).join("")}</div></section>`};
 const byId=Object.fromEntries(SECTIONS.map(s=>[s[0],s]));
-const featuredTitles=["A-Sync Research Terminal","Hellenika","Dots & Boxes"];
-const featuredCards=featuredTitles.map(title=>ITEMS.find(p=>p.title===title)).filter(Boolean);
-const featured=`<section id="featured" aria-labelledby="featured-heading"><div class="head"><h2 id="featured-heading">Featured projects</h2></div><p class="sub">A fan archive, a historical atlas and a game for Apple Pencil.</p><div class="grid">${featuredCards.map((p,i)=>card(p,wideClass(featuredCards,i),true)).join("")}</div><a class="collection-link" href="#all-projects">Browse all ${ITEMS.length} projects ↓</a></section>`;
+// Featured picks: one project per category, different on every load. Each category is a shuffled deck kept in
+// localStorage, so nothing repeats until everything in it has had a turn. Only projects visitors can open are dealt.
+const featuredCards=(()=>{
+ const KEY="featured-decks";let decks={};
+ try{decks=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+ const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+ const picks=["learn","games","apps"].map(cat=>{
+  const pool=ITEMS.filter(p=>p.cat===cat&&p.links.length),last=decks[cat]?.last;
+  let left=(Array.isArray(decks[cat]?.left)?decks[cat].left:[]).filter(t=>pool.some(p=>p.title===t));
+  if(!left.length){left=shuffle(pool.map(p=>p.title));if(left.length>1&&left[0]===last)left.push(left.shift())}
+  const title=left.shift();decks[cat]={left,last:title};
+  return pool.find(p=>p.title===title)}).filter(Boolean);
+ try{localStorage.setItem(KEY,JSON.stringify(decks))}catch(e){}
+ return picks})();
+const featured=`<section id="featured" aria-labelledby="featured-heading"><div class="head"><h2 id="featured-heading">Featured projects</h2></div><p class="sub">Something to explore, something to play and something to use. Refresh for three more.</p><div class="grid">${featuredCards.map((p,i)=>card(p,wideClass(featuredCards,i),true)).join("")}</div><a class="collection-link" href="#all-projects">Browse all ${ITEMS.length} projects ↓</a></section>`;
 const collectionHeading=`<h2 class="collection-intro" id="all-projects">All projects</h2>`;
 document.getElementById("root").innerHTML=featured+collectionHeading+sec(byId.learn)+sec(byId.games)+
  sec(byId.apps)+sec(byId.business);
