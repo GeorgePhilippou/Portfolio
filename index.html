@@ -182,7 +182,7 @@ const SECTIONS=[
  ["apps","Everyday tools","Practical things for home, travel and work: planning trips, mapping the family, redesigning a yard and looking up code."],
  ["hobbies","Hobbies & interests","Made for the things I enjoy: football grounds and matchdays, Radiohead, my game collection and unsolved mysteries."],
  ["business","Family business websites","Two sites I built for my family's Flying Dragon restaurants in Paphos, with menus, locations and ways to order."]];
-const V="?v=11";
+const V="?v=12";
 const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const card=(p,extra="",featured=false)=>{const links=p.links.map(([u,n])=>{const dl=u.endsWith("#dl");const href=dl?u.slice(0,-3):u;return `<a href="${esc(href)}" ${dl?"download":'target="_blank" rel="noopener"'} aria-label="${esc(n+": "+p.title)}">${esc(n)}</a>`}).join("");
 return `<article class="card${p.feature&&!featured?" feature":""}${extra}"><div class="shot${p.icon?" icon":""}"${p.icon?` style="--bg:url(${p.img}${V})"`:""}><img src="${p.img}${V}" alt="${esc(p.alt)}" loading="lazy"></div><div class="body"><h3>${esc(p.title)}</h3><span class="status">${esc(p.status)}</span><p class="desc">${esc(p.desc)}</p><p class="note">${esc(p.note)}${p.id&&!featured?` <span data-updated="${p.id}"></span>`:""}</p><div class="foot"><div class="tags">${p.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div><div class="links">${links}</div></div></div></article>`};
