@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#505731">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Pastra</title>
+<meta name="description" content="Play the Cypriot card game Pastra solo, online or on a shared device. Choose house rules and play by tapping or dragging cards.">
+<link rel="icon" href="back.svg">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div><h1>Pastra</h1><div id="progress"></div></div><button id="mode" onclick="menu()" aria-label="Game modes"></button><button id="menu" aria-label="Pause game"><svg width="27" height="27" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="3" width="5" height="18" rx="1.4"/><rect x="14" y="3" width="5" height="18" rx="1.4"/></svg></button></header>
+<main>
+<button id="won1" class="pile" onclick="inspectPile(1)"></button>
+<button id="won0" class="pile" onclick="inspectPile(0)"></button>
+<button id="opp" class="player"></button>
+<section id="fan" aria-label="Opponent's cards"></section>
+<section id="table" aria-label="Table cards"></section>
+<div id="status" aria-live="polite"></div>
+<button id="me" class="player"></button>
+<section id="hand" aria-label="Your cards"></section>
+<div id="notice" role="status"></div>
+</main>
+<div id="handoff" hidden><div><div class="handoffCards"><i class="back"></i><i class="back"></i></div><p>Pass the iPad to</p><h2 id="recipient"></h2><p id="lastPlay"></p><button id="reveal" onclick="reveal()">Show my hand</button><button onclick="menu()">Menu</button></div></div>
+<dialog aria-labelledby="title"><button id="close" aria-label="Close">×</button><article></article></dialog>
+<script src="engine.js"></script>
+<script src="ranks.js"></script>
+<script src="online.js"></script>
+<script src="game.js"></script>
+</body></html>
